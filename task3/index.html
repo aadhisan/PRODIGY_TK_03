@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tic-Tac-Toe | Task 03 - Prodigy Infotech</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #141e30, #243b55);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+    }
+
+    h1 {
+      margin-top: 40px;
+      font-size: 2rem;
+      text-align: center;
+    }
+
+    .task-label {
+      font-size: 0.9rem;
+      background: rgba(255,255,255,0.1);
+      padding: 5px 10px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      grid-template-rows: repeat(3, 100px);
+      gap: 5px;
+      margin-top: 30px;
+    }
+
+    .cell {
+      background: radial-gradient(circle at top left, #00c6ff, transparent);
+      border: 2px solid rgba(255,255,255,0.2);
+      font-size: 2.5rem;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .cell:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .status {
+      margin-top: 20px;
+      font-size: 1.2rem;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: white;
+      color: #243b55;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #00c6ff;
+      color: white;
+    }
+
+    .circle-gradient {
+      margin-top: 30px;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, #00c6ff, transparent 70%);
+      border-radius: 50%;
+      opacity: 0.5;
+    }
+
+    .quote {
+      font-style: italic;
+      margin-top: 40px;
+      font-size: 1rem;
+      opacity: 0.6;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>🧠 Tic-Tac-Toe Web Application</h1>
+  <div class="task-label">Task-03 — Prodigy Infotech</div>
+
+  <div class="board" id="board">
+    <!-- Cells will be generated via JS -->
+  </div>
+
+  <div class="status" id="status">Player X's turn</div>
+  <button onclick="resetGame()">Reset Game</button>
+
+  <!-- Optional Gradient Circle Design -->
+  <div class="circle-gradient"></div>
+
+  <!-- Decorative Quote or Label -->
+  <div class="quote">“Comillas Negras” — Think, Code, Win.</div>
+
+  <script>
+    const board = document.getElementById('board');
+    const status = document.getElementById('status');
+    let currentPlayer = 'X';
+    let gameState = ["", "", "", "", "", "", "", "", ""];
+    let gameActive = true;
+
+    const winConditions = [
+      [0,1,2], [3,4,5], [6,7,8],
+      [0,3,6], [1,4,7], [2,5,8],
+      [0,4,8], [2,4,6]
+    ];
+
+    function createBoard() {
+      board.innerHTML = '';
+      gameState = ["", "", "", "", "", "", "", "", ""];
+      for (let i = 0; i < 9; i++) {
+        const cell = document.createElement('div');
+        cell.classList.add('cell');
+        cell.setAttribute('data-index', i);
+        cell.addEventListener('click', handleClick);
+        board.appendChild(cell);
+      }
+      gameActive = true;
+      currentPlayer = 'X';
+      status.textContent = `Player ${currentPlayer}'s turn`;
+    }
+
+    function handleClick(e) {
+      const index = e.target.getAttribute('data-index');
+      if (gameState[index] !== "" || !gameActive) return;
+
+      gameStat
